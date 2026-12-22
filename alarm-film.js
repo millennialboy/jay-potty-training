@@ -3,7 +3,7 @@
    Toilet times: 7555164 (clock), 7749078 (bed), 8107405 (cereal), 6114429 (lamp). No face is shown. */
 FILM.lesson((K,cartoon,dir)=>{
 const {addG,tx,setT,op,toiletIcon}=K,{shots,label}=FILM;
-FILM.clips(dir,['game','hands','walk','tell','path','door','inside','toilet','lid','clock','bed','meal','leave','night']);
+FILM.clips(dir,['game','hands','walk','path','door','inside','toilet','lid','clock','bed','meal','leave','night']);
 const dark=(root,o)=>{const g=addG(root,'<rect width="1600" height="900" fill="#0b1016"/>'),S={o};return{S,draw(){op(g,S.o)}}};
 /* what is on the phone, drawn large: the game runs, and stops when it is paused */
 const phone=(root,x,y)=>{const g=addG(root,`<rect x="-232" y="-132" width="464" height="264" rx="34" fill="#1b2026" stroke="#fff" stroke-width="6"/><rect x="-196" y="-112" width="392" height="224" rx="14" fill="#7fd0ff"/><rect x="-196" y="62" width="392" height="50" fill="#5bbf6a"/><circle cx="150" cy="-70" r="22" fill="#ffe27a"/><g class="co"><circle r="12" fill="#ffc928" stroke="#e0a400" stroke-width="3"/></g><g class="he"><rect x="-16" y="-34" width="32" height="34" rx="8" fill="#ff7a45"/><circle cy="-44" r="14" fill="#ffd2a8"/></g><g class="pz"><rect x="-196" y="-112" width="392" height="224" rx="14" fill="rgba(0,0,0,.6)"/><rect x="-26" y="-70" width="20" height="74" rx="6" fill="#fff"/><rect x="10" y="-70" width="20" height="74" rx="6" fill="#fff"/>${tx(0,66,42,'Paused','#fff',800)}</g>`);
@@ -33,7 +33,7 @@ FILM.intro(K,dir,{title:"Jay's Body Alarm",sub:'Part 1: know when to go',lines:[
 
 {key:'Say it',build(root,b){
  const a=b.say('a3a',.4),c=b.say('a3b');
- const F=shots(K,root,b,dir,[{v:'tell',at:0}]);
+ const F=shots(K,root,b,dir,[{v:'walk',at:0,from:4}]);
  const B=pic(root,1110,215,`<path d="M-370 -92 H370 Q410 -92 410 -52 V52 Q410 92 370 92 H-300 L-440 140 L-392 70 Q-410 62 -410 44 V-52 Q-410 -92 -370 -92Z" fill="#fff" stroke="#11313a" stroke-width="6"/>${tx(0,22,64,'"I need the toilet."')}`);
  const C=pic(root,1210,530,`<g transform="rotate(4)"><rect x="-112" y="-130" width="240" height="280" rx="28" fill="#000" opacity=".25"/>${SIGN}</g>`),O=pic(root,950,470,`<circle r="50" fill="#ffc928"/>${tx(0,14,40,'or','#11313a')}`);
  b.to(B.S,{s:1},.45,a+3,'back').fx('pop',a+3).to(O.S,{s:1},.3,c,'back').to(C.S,{s:1},.45,c+.6,'back').fx('ding',c+.8);
@@ -72,5 +72,5 @@ FILM.intro(K,dir,{title:"Jay's Body Alarm",sub:'Part 1: know when to go',lines:[
  b.to(T.S,{s:1},.4,f,'back').to(Y.S,{s:1},.4,f+3.4,'back').fx('ding',f+3.4);
  return t=>{F.draw(t);L.forEach(l=>l.draw());T.draw();Y.draw()}}},
 
-FILM.recap(K,dir,{bg:'game',items:[['game','Feel the alarm','<g fill="none" stroke="#ff7a45" stroke-width="7"><circle cx="-20" cy="-30" r="22"/><circle cx="-20" cy="-30" r="42" opacity=".7"/></g>'],['hands','Pause','<circle r="44" fill="rgba(0,0,0,.65)"/><rect x="-18" y="-22" width="12" height="44" rx="4" fill="#fff"/><rect x="6" y="-22" width="12" height="44" rx="4" fill="#fff"/>'],['tell','Say it'],['path','Walk there'],['inside','Light, door'],['lid','Lid up'],['clock','Toilet times']],ids:['r1','r2','r3','r4','r5','r6','r7'],intro:'e1',outro:['e2']})
+FILM.recap(K,dir,{bg:'game',items:[['game','Feel the alarm','<g fill="none" stroke="#ff7a45" stroke-width="7"><circle cx="-20" cy="-30" r="22"/><circle cx="-20" cy="-30" r="42" opacity=".7"/></g>'],['hands','Pause','<circle r="44" fill="rgba(0,0,0,.65)"/><rect x="-18" y="-22" width="12" height="44" rx="4" fill="#fff"/><rect x="6" y="-22" width="12" height="44" rx="4" fill="#fff"/>'],['walk','Say it','<path d="M-70 -50 H50 Q62 -50 62 -38 V4 Q62 16 50 16 H-10 L-34 42 L-32 16 H-70 Q-82 16 -82 4 V-38 Q-82 -50 -70 -50Z" fill="#fff" stroke="#11313a" stroke-width="4"/><text x="-10" y="-6" font-size="28" font-weight="800" text-anchor="middle" fill="#2563eb" font-family="Lexend,sans-serif">Toilet</text>'],['path','Walk there'],['inside','Light, door'],['lid','Lid up'],['clock','Toilet times']],ids:['r1','r2','r3','r4','r5','r6','r7'],intro:'e1',outro:['e2']})
 ]},{snapAt:{2:4,7:3}});

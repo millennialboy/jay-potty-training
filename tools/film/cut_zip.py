@@ -7,7 +7,7 @@ R='/home/user/film/zip/raw/';O='/home/user/jay-potty-training/film/zip/'
 ROOM='eq=gamma=1.12:contrast=1.03:saturation=1.1,colorbalance=rm=.01:bm=-.01'
 SAND='eq=gamma=1.2:saturation=.95'
 C={'room':('5182804',0,15,None,ROOM,30,24,0),
-'bag':('5184435',18.6,9.9,'crop=1080:607:0:1000','eq=gamma=1.35:contrast=1.05:saturation=1.1,colorbalance=rm=.02:bm=-.02',30,24,0),
+'bag':('5182806',4,10,None,'eq=gamma=1.3:contrast=1.04:saturation=1.05,colorbalance=rm=.02:bm=-.04',30,24,0),
 'shoes':('5184433',0,7,'crop=800:450:60:1330','eq=gamma=1.12,colorbalance=rm=.03:gm=.01:bm=-.05',30,30,0),
 'jeans':('7792882',0,12.5,None,'eq=gamma=1.1:saturation=.9',30,24,0),
 'zipup':('4201601',0.2,4.3,None,'eq=gamma=.96',25,20,0),

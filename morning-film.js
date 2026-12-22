@@ -20,7 +20,7 @@ const strip=(root,y)=>{const T=[['off','Up'],['toilet','Toilet'],['splash','Face
  return{P,draw(){P.forEach(p=>{setT(p.g,`translate(${p.x} ${y}) scale(${p.s})`);setT(p.c,`translate(76 -50) scale(${p.t})`)})}}};
 
 return [
-FILM.intro(K,dir,{title:'Good Morning!',sub:'Morning and bedtime, Part 1',lines:['t1','t2','t3'],shots:[{v:'bed'},{v:'splash',line:1,plus:-.1},{v:'bowl',line:1,plus:1.9},{v:'pack',line:1,plus:3.9},{v:'walk',line:2,plus:-.3}]}),
+FILM.intro(K,dir,{title:'Good Morning!',sub:'Morning and bedtime, Part 1',lines:['t1','t2','t3'],shots:[{v:'bed'},{v:'splash',line:1,plus:-.1},{v:'bowl',line:1,plus:1.9},{v:'pack',line:1,plus:3.9,from:3.2},{v:'walk',line:2,plus:-.3}]}),
 
 {key:'Alarm: up you get',build(root,b){
  const G={};const gF=addG(root,'');

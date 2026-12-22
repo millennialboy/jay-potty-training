@@ -56,14 +56,14 @@ function intro(K,dir,o){return{key:'',label:'Intro',build(root,b){
 /* Ending: a picture of every step from the film, each named and read out. */
 function recap(K,dir,o){return{key:'You did it!',label:'Done',build(root,b){
  const F=shots(K,root,b,dir,[{v:o.bg,at:0}]);
- const n=o.items.length,per=n>4?Math.ceil(n/2):n,W=n>6?300:350,H=W*9/16,gap=26,P=[];
+ const n=o.items.length,per=n>4?Math.ceil(n/2):n,W=n>6?262:350,H=W*9/16,gap=n>6?30:26,P=[];
  K.addG(root,'<rect width="1600" height="900" fill="#0d2026" opacity=".5"/>');
  o.items.forEach(([v,w,over],k)=>{const g=K.addG(root,`<rect x="${-W/2-8}" y="${-H/2-8}" width="${W+16}" height="${H+76}" rx="20" fill="#fff"/><image href="${dir+v}.jpg" x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>${over||''}${K.tx(0,H/2+44,Math.min(32,Math.floor(W*1.7/w.length)),w,'#11313a',700)}`);P.push({g,s:0,hi:0})});
  const R=rollie(K,root,1430,250),C=K.confetti(root);
  const a=b.say(o.intro,.4);b.fx('cheer',a).set(C.st,{cf:a},a).to(R,{hop:1},.2,a).to(R,{hop:0},.2,a+1);
  o.ids.forEach((id,k)=>{const at=b.c;b.to(P[k],{s:1,hi:1},.35,at,'back').to(P[k],{hi:0},.3,at+K.dur(id)+.1);b.say(id,at,.25)});
  o.outro.forEach(id=>{const e=b.say(id,b.c+.3);b.fx('sparkle',e+K.dur(id)-.5).set(C.st,{cf:e+K.dur(id)-.5},e+K.dur(id)-.5).wait(1.2)});
- return t=>{F.draw(t);R.draw(t);P.forEach((p,k)=>{const row=k<per?0:1,col=row?k-per:k;K.setT(p.g,`translate(${660+(col-(per-1)/2)*(W+gap)} ${n>per?(row?590:250):400}) scale(${p.s*(1+.05*p.hi)})`)});C.draw()}}}}
+ return t=>{F.draw(t);R.draw(t);P.forEach((p,k)=>{const row=k<per?0:1,col=row?k-per:k;K.setT(p.g,`translate(${(n>6?640:660)+(col-(per-1)/2)*(W+gap)} ${n>per?(row?590:250):400}) scale(${p.s*(1+.05*p.hi)})`)});C.draw()}}}}
 
 window.FILM={shots,label,cartoon,intro,recap,
  /* build = (K, cartoonScenes, dir) => scenes. Questions, order game and voice come from the cartoon lesson. */

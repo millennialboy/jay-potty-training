@@ -1,5 +1,5 @@
 /* Dressing myself, Part 2: the film version of Zips and buttons. Voice, questions: zip.js, zip-audio.js.
-   Footage: Pexels (free licence). Boy: Pavel Danilyuk 5182804, 5184435 (bag), 5184433 (shoes). Jeans: 7792882. White zip: 4201601. Straps: 8994976.
+   Footage: Pexels (free licence). Boy: Pavel Danilyuk 5182804, 5182806 (bag), 5184433 (shoes). Jeans: 7792882. White zip: 4201601. Straps: 8994976.
    The waistband, the trouser button, the trouser zip and the pin use the cartoon. No face is shown. */
 FILM.lesson((K,cartoon,dir)=>{
 const {addG,op}=K,{shots,label}=FILM;

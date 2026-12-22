@@ -6,11 +6,10 @@ R='/home/user/film/alarm/raw/';O='/home/user/jay-potty-training/film/alarm/'
 OUT='eq=gamma=1.05:contrast=1.02:saturation=1.0,colorbalance=rm=.03:gm=.01:bm=-.05:rh=.01:bh=-.03'
 BATH='eq=gamma=.90:saturation=.78:contrast=1.0,colorbalance=rm=-.02:bm=.02'
 LID='colorchannelmixer=rr=.86:gg=1.0:bb=1.40,eq=saturation=.45:gamma=1.22:contrast=1.06'
-C={'walk':('5183601',0,5,None,OUT,30,30,0),
+C={'walk':('5183601',0,12.6,None,OUT,30,30,0),
 'path':('5183601',13.5,6,None,OUT,30,30,0),
 'game':('5184433',0,14,'crop=800:450:110:703',OUT,30,24,0),
 'hands':('5184433',0,14,'crop=680:383:170:707',OUT,30,24,0),
-'tell':('5184346',0,8.9,'crop=1400:787:480:293',OUT,30,24,0),
 'leave':('5184352',4,4.1,None,'eq=gamma=1.25:contrast=1.02',30,30,0),
 'door':('bath4k',0,9,None,BATH,30,24,0),
 'inside':('bath4k',7,10,None,BATH,30,24,0),
