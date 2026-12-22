@@ -1,5 +1,5 @@
 # Builds the lesson pages (alarm/sit/go/fresh.html) from one template. Run from repo root.
-import re,html
+import re,html,sys
 src=open('wiping.html').read()
 css=re.search(r'<style>\n(:root.*?)</style>',src,re.S).group(1)
 defs=re.search(r'(<svg width="0" height="0".*?</svg>)',src,re.S).group(1)
@@ -181,7 +181,7 @@ def page(pid,title,blurb,guide,chartnote):
 </html>
 '''
 # The film version of a lesson: same page, questions and voice, with real footage (<id>-film.js, film/<id>/).
-FILMS=['buzzer']
+FILMS=['buzzer','alarm','zip','morning','bedtime','out','busy']
 FILM_CSS='''.film{position:absolute;inset:0;isolation:isolate;background:#10191d}
 .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vsw{display:inline-flex;gap:4px;background:rgba(17,49,58,.08);border-radius:999px;padding:4px;margin:0 0 14px}
@@ -199,7 +199,7 @@ def film_page(pid,*a):
     r('</style>\n</head>',FILM_CSS+'</style>\n</head>')
     r('<div class="tv">',switch(pid,1)+'\n<div class="tv">')
     r('Rollie stops the cartoon a few times','Rollie stops the film a few times');r('After the cartoon,','After the film,');r('<b>Make it yours</b> under the cartoon','<b>Make it yours</b> under the film')
-    r('A short cartoon about','A short film about');r('aria-label="Cartoon scene"','aria-label="Film scene"');r('Watch the cartoon with sound','Watch the film with sound')
+    p=p.replace('A short cartoon','A short film').replace('A short social-story cartoon','A short social-story film');r('aria-label="Cartoon scene"','aria-label="Film scene"');r('Watch the cartoon with sound','Watch the film with sound')
     r('and the cartoons use it instead of Jay','and the films and cartoons use it instead of Jay')
     r(f'<script src="{pid}.js"></script>',f'<script src="{pid}.js"></script>\n<script src="film.js"></script>\n<script src="{pid}-film.js"></script>')
     p=re.sub(r'\n <div class="row"><span>Jay&#39;s (skin|hoodie).*','',p);r('Make it yours: name, voice and look','Make it yours: name and voice')
@@ -560,6 +560,6 @@ GUIDES['trip']=dict(title="Ill or travelling",blurb="A social story about two ti
    </ul></div></div></div>""")
 if __name__=='__main__':
     for pid,g in GUIDES.items():
-        open(f'{pid}.html','w').write(page(pid,g['title'],g['blurb'],g['guide'],g['chartnote']))
+        if sys.argv[1:]!=['films']: open(f'{pid}.html','w').write(page(pid,g['title'],g['blurb'],g['guide'],g['chartnote']))
         if pid in FILMS: open(f'{pid}-film.html','w').write(film_page(pid,g['title'],g['blurb'],g['guide'],g['chartnote']))
         print('wrote',pid)
