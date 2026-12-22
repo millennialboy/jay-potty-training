@@ -10,7 +10,7 @@ const {chromium,devices}=require('playwright');
  console.log('playing',JSON.stringify(await st()));
  await p.click('#play');await p.waitForTimeout(500);const a=await st();await p.waitForTimeout(800);console.log('paused holds',JSON.stringify(a.v)===JSON.stringify((await st()).v),JSON.stringify(a.v));
  await p.click('#play');if(!phone){await p.click('#steps button:nth-child(2)');}else await p.click('#next');
- const t0=Date.now();while(Date.now()-t0<30000){if((await st()).yt)break;await p.waitForTimeout(300)}
+ const t0=Date.now();while(Date.now()-t0<(+process.argv[4]||30)*1000){if((await st()).yt)break;await p.waitForTimeout(300)}
  console.log('question after s',(Date.now()-t0)/1000,JSON.stringify(await st()));await p.waitForTimeout(600);await p.screenshot({path:`/home/user/film/shots/${id}-quiz${phone?'-m':''}.jpg`,type:'jpeg',quality:75});
  const n=await p.locator('.yt-o').count();for(let i=0;i<n;i++){await p.locator('.yt-o').nth(i).click({timeout:1500}).catch(()=>{});await p.waitForTimeout(400);if(await p.locator('.yt-o.right').count())break}
  await p.waitForTimeout(6000);console.log('after answer',JSON.stringify(await st()));
