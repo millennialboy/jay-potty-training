@@ -569,6 +569,9 @@ function sfx(n){if(!ctx||(!REC&&ctx.state!=='running'))return;
  if(n==='exhale')nz(1.8,'bandpass',1200,500,.2,0,.8);
  if(n==='dryer'){nz(2.4,'bandpass',700,900,.55,0,.6);nz(2.4,'lowpass',400,300,.5,0,.7)}
  if(n==='bigflush'){nz(1.2,'lowpass',3000,800,1,0,.7);nz(2.6,'lowpass',2000,300,.9,.2,.8);tone(90,50,.8,'sine',.6)}
+ if(n==='vibrate'){[0,.42].forEach(d=>{tone(168,164,.3,'triangle',.5,d);tone(84,82,.3,'sine',.5,d);nz(.3,'lowpass',420,380,.12,d)})}
+ if(n==='switch'){nz(.03,'bandpass',2600,1800,.5,0,1.2);tone(320,180,.05,'triangle',.3,.012)}
+ if(n==='bookdown'){nz(.09,'lowpass',700,220,.6);tone(120,70,.1,'sine',.35)}
  if(n==='buzz'){[0,.25].forEach(d=>tone(150,150,.18,'sawtooth',.18,d))}
  if(n==='knock'){[0,.2,.4].forEach(d=>{tone(170,110,.09,'triangle',.6,d);nz(.06,'lowpass',900,400,.35,d)})}
 }
@@ -655,7 +658,7 @@ const icons=(()=>{const ic=(bg,b)=>`<svg viewBox="-34 0 268 150" aria-hidden="tr
  shoes:ic('#eef1f4',`<path d="M30 110 Q32 80 60 78 L80 84 Q96 96 100 110Z" fill="#d64045"/><path d="M100 110 Q102 80 130 78 L150 84 Q166 96 170 110Z" fill="#d64045"/><rect x="28" y="108" width="74" height="10" rx="4" fill="#fff"/><rect x="98" y="108" width="74" height="10" rx="4" fill="#fff"/>`),
  tooth:ic('#e8f6ff',`<path d="M70 40 Q100 26 130 40 Q140 70 128 100 Q122 126 114 126 Q108 100 100 100 Q92 100 86 126 Q78 126 72 100 Q60 70 70 40Z" fill="#fff" stroke="#9fb7c0" stroke-width="5"/>`),
  hold:ic('#fde8e8',`<circle cx="100" cy="75" r="52" fill="#ffd36b"/><path d="M80 62 l10 6 M120 62 l-10 6" stroke="#11313a" stroke-width="7" stroke-linecap="round"/><path d="M82 100 H118" stroke="#11313a" stroke-width="7" stroke-linecap="round"/><path d="M40 30 q6 10 0 20 M160 30 q-6 10 0 20" stroke="#57b0ff" stroke-width="6" fill="none"/>`)}})();
-const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,bedroomBG,brushFace,icons,classroomBG,desk,kid,earDefenders,carScene,trainLoo,get talk(){return talkAmp},STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
+const K={NS,$,dur,capOf,clamp,E,RM,PORC,bathBG,closeBG,toiletSVG,lidSVG,padSVG,handUp,handG,tx,setT,op,blinkAt,addG,chip,check,cross,jay,rollie,sudsy,room,sinkBG,confetti,lounge,hallBG,toiletIcon,introScene,recapScene,manIcon,womanIcon,wheelIcon,arrowIcon,toiletSign,mallBG,corridorBG,restroomBG,stallBG,rollieInset,bubble,person,bedroomBG,brushFace,icons,classroomBG,desk,kid,earDefenders,carScene,trainLoo,get talk(){return talkAmp},get playing(){return playing},REC,STAND,SEAT,sfx,sfxLive,get sceneT(){return sceneT}};
 const scenes=L.scenes(K);if(I18)scenes.forEach(s=>{if(s.key)s.key=TT(s.key);if(s.label)s.label=T(s.label)});
 const NSTEP=scenes.length-2;
 const svgRoot=$('root');let cur=0,inst=null,gT=0,lastF=0,started=false,earned=false;

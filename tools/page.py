@@ -180,6 +180,30 @@ def page(pid,title,blurb,guide,chartnote):
 </body>
 </html>
 '''
+# The film version of a lesson: same page, questions and voice, with real footage (<id>-film.js, film/<id>/).
+FILMS=['buzzer']
+FILM_CSS='''.film{position:absolute;inset:0;isolation:isolate;background:#10191d}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vsw{display:inline-flex;gap:4px;background:rgba(17,49,58,.08);border-radius:999px;padding:4px;margin:0 0 14px}
+.vsw a,.vsw b{padding:8px 18px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--ink)}.vsw b{background:var(--accent);color:#fff}
+.vsw a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+'''
+def switch(pid,film):
+    return '<div class="vsw">'+(f'<a href="{pid}.html">Cartoon</a><b aria-current="page">Real film</b>' if film else f'<b aria-current="page">Cartoon</b><a href="{pid}-film.html">Real film</a>')+'</div>'
+def film_page(pid,*a):
+    p=page(pid,*a)
+    def r(x,y):
+        nonlocal p
+        assert x in p,x
+        p=p.replace(x,y)
+    r('</style>\n</head>',FILM_CSS+'</style>\n</head>')
+    r('<div class="tv">',switch(pid,1)+'\n<div class="tv">')
+    r('Rollie stops the cartoon a few times','Rollie stops the film a few times');r('After the cartoon,','After the film,');r('<b>Make it yours</b> under the cartoon','<b>Make it yours</b> under the film')
+    r('A short cartoon about','A short film about');r('aria-label="Cartoon scene"','aria-label="Film scene"');r('Watch the cartoon with sound','Watch the film with sound')
+    r('and the cartoons use it instead of Jay','and the films and cartoons use it instead of Jay')
+    r(f'<script src="{pid}.js"></script>',f'<script src="{pid}.js"></script>\n<script src="film.js"></script>\n<script src="{pid}-film.js"></script>')
+    p=re.sub(r'\n <div class="row"><span>Jay&#39;s (skin|hoodie).*','',p);r('Make it yours: name, voice and look','Make it yours: name and voice')
+    return p
 COMMON_USE='''<li>Watch it together at a calm time, once a day. Repeats are how it sinks in.</li>
     <li>Right before a real toilet visit, replay the step he finds hardest, then do it for real straight away.</li>
     <li>Use Rollie's short words every time. The same words, every time, help most.</li>
@@ -537,4 +561,5 @@ GUIDES['trip']=dict(title="Ill or travelling",blurb="A social story about two ti
 if __name__=='__main__':
     for pid,g in GUIDES.items():
         open(f'{pid}.html','w').write(page(pid,g['title'],g['blurb'],g['guide'],g['chartnote']))
+        if pid in FILMS: open(f'{pid}-film.html','w').write(film_page(pid,g['title'],g['blurb'],g['guide'],g['chartnote']))
         print('wrote',pid)
